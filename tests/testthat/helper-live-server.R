@@ -30,3 +30,23 @@ skip_if_brapi_down <- function(ping = live_server_ping()) {
     "BrAPI test server unavailable (", reason, " from /serverinfo)"
   ))
 }
+
+## The test server's demo data changes without notice (in December 2026 it
+## lost every germplasm record). Skip when the server itself has no records
+## at `endpoint`. This asks the server directly rather than through
+## brapiR2, so a brapiR2 bug that returns an empty result still fails.
+skip_if_server_empty <- function(endpoint) {
+  resp <- httr2::request(LIVE_SERVER) |>
+    httr2::req_url_path_append("brapi", "v2", endpoint) |>
+    httr2::req_url_query(pageSize = 1) |>
+    httr2::req_error(is_error = function(resp) FALSE) |>
+    httr2::req_perform()
+  total <- tryCatch(
+    httr2::resp_body_json(resp)$metadata$pagination$totalCount,
+    error = function(e) NULL
+  )
+  if (identical(as.integer(total), 0L)) {
+    testthat::skip(paste0("No records at /", endpoint, " on the test server"))
+  }
+  invisible(TRUE)
+}

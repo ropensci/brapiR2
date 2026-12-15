@@ -1,5 +1,12 @@
 # brapiR2 (development version)
 
+## Internal
+
+* The live germplasm tests now skip with a message when the test server has
+  no germplasm records, as it has had none since December 2026, instead of
+  failing. Whether the server is empty is checked with a direct request, so
+  an empty result from brapiR2 itself still fails.
+
 # brapiR2 0.2.2
 
 ## Documentation
