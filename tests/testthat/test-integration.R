@@ -92,6 +92,7 @@ test_that("brapi_locations and brapi_seasons return tibbles", {
 test_that("brapi_germplasm returns a non-empty tibble", {
   skip_on_cran()
   skip_if_brapi_down()
+  skip_if_server_empty("germplasm")
 
   con <- brapi_connection(SERVER)
   germ <- brapi_germplasm(con)
@@ -105,6 +106,7 @@ test_that("brapi_germplasm returns a non-empty tibble", {
 test_that("brapi_germplasm_detail returns one row for a valid ID", {
   skip_on_cran()
   skip_if_brapi_down()
+  skip_if_server_empty("germplasm")
 
   con <- brapi_connection(SERVER)
   germ_id <- brapi_germplasm(con)$germplasmDbId[[1L]]
@@ -119,6 +121,7 @@ test_that("brapi_germplasm_detail returns one row for a valid ID", {
 test_that("brapi_germplasm_pedigree returns a single-row tibble", {
   skip_on_cran()
   skip_if_brapi_down()
+  skip_if_server_empty("germplasm")
 
   con <- brapi_connection(SERVER)
   germ_id <- brapi_germplasm(con)$germplasmDbId[[1L]]
